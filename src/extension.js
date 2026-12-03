@@ -41,10 +41,23 @@ function handleWelcomeUrl(context, config = vscode.workspace.getConfiguration(co
             // extension's own install folder) working unchanged when no
             // workspace is open, or when running standalone outside any
             // installer-generated workspace.
-            const testcasesFolder = vscode.workspace.workspaceFolders?.find(f => f.name === 'testcases')
-                || vscode.workspace.workspaceFolders?.[0];
-            const workspaceRelativeCandidate = testcasesFolder
-                ? path.join(testcasesFolder.uri.fsPath, welcomeUrl)
+            //
+            // Anchor on vscode.workspace.workspaceFile - the actual path
+            // of the OPENED ".code-workspace" FILE itself (e.g.
+            // ".../test/testcases/robot_framework_aio.code-workspace"),
+            // not on a workspace FOLDER's name/order. This is exactly the
+            // base generate_workspace_file.py's comment assumes ("Folder
+            // references are relative to that final location
+            // (test/testcases/)") - robust regardless of folder naming/
+            // ordering, unlike guessing via a folder literally named
+            // "testcases" (which breaks e.g. when testing with an
+            // unrelated workspace that happens to also have a folder by
+            // that name, pointing somewhere else entirely).
+            const workspaceFileDir = vscode.workspace.workspaceFile
+                ? path.dirname(vscode.workspace.workspaceFile.fsPath)
+                : null;
+            const workspaceRelativeCandidate = workspaceFileDir
+                ? path.join(workspaceFileDir, welcomeUrl)
                 : null;
 
             resolvedWelcomeUrl = (workspaceRelativeCandidate && fs.existsSync(workspaceRelativeCandidate))
