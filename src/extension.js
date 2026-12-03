@@ -16,9 +16,39 @@ function handleWelcomeUrl(context, config = vscode.workspace.getConfiguration(co
         if (welcomeUrl.startsWith('http://') || welcomeUrl.startsWith('https://') || welcomeUrl.startsWith('file://')) {
             resolvedWelcomeUrl = welcomeUrl
         }
+        else if (path.isAbsolute(welcomeUrl)) {
+            resolvedWelcomeUrl = vscode.Uri.file(welcomeUrl).toString()
+        }
         else {
-            resolvedWelcomeUrl = fs.existsSync(welcomeUrl)
-                ? vscode.Uri.file(welcomeUrl).toString()
+            // Relative path (e.g. the installer-generated
+            // ".code-workspace" file's "robotframeworkWelcome.welcomeUrl"
+            // setting, see generate_workspace_file.py's _welcome_settings()
+            // - "../../VSCode/welcome-content/<variant>/index.html").
+            //
+            // That value is written relative to the WORKSPACE file's own
+            // location (test/testcases/<name>.code-workspace) - NOT
+            // relative to this extension's install folder, process cwd,
+            // or any other base. Resolve it against the "testcases"
+            // workspace folder first (see generate_workspace_file.py's
+            // WORKSPACE_FOLDERS, which names that folder "testcases" for
+            // exactly this purpose - same folder
+            // TERMINAL_ENV_SETTINGS's own "${workspaceFolder:testcases}"
+            // setting already anchors on).
+            //
+            // Falls back to context.extensionPath (the ORIGINAL
+            // behavior) if no such file exists there - this keeps the
+            // bundled default ("./assets/index.html", relative to the
+            // extension's own install folder) working unchanged when no
+            // workspace is open, or when running standalone outside any
+            // installer-generated workspace.
+            const testcasesFolder = vscode.workspace.workspaceFolders?.find(f => f.name === 'testcases')
+                || vscode.workspace.workspaceFolders?.[0];
+            const workspaceRelativeCandidate = testcasesFolder
+                ? path.join(testcasesFolder.uri.fsPath, welcomeUrl)
+                : null;
+
+            resolvedWelcomeUrl = (workspaceRelativeCandidate && fs.existsSync(workspaceRelativeCandidate))
+                ? vscode.Uri.file(workspaceRelativeCandidate).toString()
                 : vscode.Uri.file(path.join(context.extensionPath, welcomeUrl)).toString();
         }
         return resolvedWelcomeUrl
