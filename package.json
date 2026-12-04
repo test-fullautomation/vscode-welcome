@@ -1,9 +1,9 @@
 {
     "name": "vscode-welcome",
-    "displayName": "Robotframework AIO Welcome Page",
-    "description": "A custom welcome page for Robotframework AIO in VSCodium",
-    "version": "0.0.2",
-    "version-date": "06.2025",
+    "displayName": "Welcome Page",
+    "description": "A custom Test Framework Welcome Page",
+    "version": "0.0.3",
+    "version-date": "12.2026",
     "publisher": "test-fullautomation",
     "author": {
         "name": "Mai Minh Tri"
@@ -22,21 +22,21 @@
         "commands": [
             {
                 "command": "extension.showRobotframeworkWelcome",
-                "title": "Show Robotframework AIO Welcome Page"
+                "title": "Show Test Framework Welcome Page"
             }
         ],
         "configuration": {
-            "title": "Robotframework AIO Welcome",
+            "title": "Test Framework Welcome Page",
             "properties": {
                 "robotframeworkWelcome.hasSeenWelcome": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Indicates whether the Robotframework AIO welcome page has been shown."
+                    "description": "Indicates whether the Test Framework Welcome Page has been shown."
                 },
                 "robotframeworkWelcome.welcomeUrl": {
                     "type": "string",
                     "default": "./assets/index.html",
-                    "description": "The URL to display in the Robotframework Welcome page. You can also set a local file path (e.g., file:///path/to/file.html)."
+                    "description": "The URL to display in the Test Framework Welcome Page. You can also set a local file path (e.g., file:///path/to/file.html)."
                 }
             }
         }
