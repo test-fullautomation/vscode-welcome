@@ -25,6 +25,9 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documentation" type="button" role="tab" aria-selected="false" tabindex="-1">Documentation</button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="interface-doc-tab" data-bs-toggle="tab" data-bs-target="#interface-documentation" type="button" role="tab" aria-selected="false" tabindex="-1">Interface Documentation</button>
+            </li>
         </ul>
 
         <!-- Tab Content -->
@@ -100,6 +103,16 @@
                         <p class="mb-0 small">Keywords for enabling Robot Framework to interact with the Prometheus monitoring system, allowing test data to be monitored and analyzed.</p>
                     </li>
                 </ul>
+            </div>
+
+            <!-- Interface Documentation Tab - served locally via the "Start
+                 Interface Documentation Server" task (see
+                 generate_workspace_file.py's STARTUP_TASKS, auto-started
+                 on folderOpen), same fixed port open_interface_doc.bat/.sh
+                 and the "ihelp" CLI already use, so this always loads the
+                 same, currently-installed interface documentation. -->
+            <div class="tab-pane fade" id="interface-documentation" role="tabpanel" aria-labelledby="interface-doc-tab">
+                <iframe src="http://localhost:8084/index.html" class="interface-doc-frame"></iframe>
             </div>
         </div>
     </div>

@@ -71,6 +71,17 @@ body {
 .tab-content {
    padding: 1.5rem;
 }
+/* Interface Documentation tab's iframe (see index.html) - fills the
+   remaining tab-pane height; "calc" accounts for the fixed
+   ".welcome-dismiss-bar" overlapping the bottom of the page (same
+   element every other tab already scrolls past, but an iframe has no
+   scroll content of its own to reveal what's underneath it). */
+.interface-doc-frame {
+   width: 100%;
+   height: calc(100vh - 220px);
+   border: none;
+   background-color: #ffffff;
+}
 @keyframes slideOutLeft {
    from {
      transform: translateX(0);
